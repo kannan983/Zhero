@@ -29,6 +29,10 @@ interface CountdownListProps {
   onEdit?: (id: string) => void;
   showArchived?: boolean;
   showCompleted?: boolean;
+  completionResult?: {
+    countdownId: string;
+    heroPoints: number;
+  } | null;
 }
 
 export function CountdownList({
@@ -41,6 +45,7 @@ export function CountdownList({
   onEdit,
   showArchived = false,
   showCompleted = true,
+  completionResult,
 }: CountdownListProps) {
   const [loading, setLoading] = useState<Set<string>>(new Set());
 
@@ -173,6 +178,11 @@ export function CountdownList({
                   onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
                   onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
                   onEdit={onEdit}
+                  heroPoints={
+                    completionResult?.countdownId === countdown.id
+                      ? completionResult.heroPoints
+                      : undefined
+                  }
                 />
               </div>
             ))}

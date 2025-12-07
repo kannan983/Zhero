@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { createCountdownSchema, type CreateCountdownInput } from '@/server/trpc/schemas';
+import { DateTimePicker } from '@/components/ui/date-time-picker';
 
 interface CountdownFormProps {
   onSubmit: (data: CreateCountdownInput) => Promise<void>;
@@ -35,15 +36,6 @@ const COLOR_OPTIONS = [
   '#14b8a6', // Teal
 ];
 
-// Helper to format date for datetime-local input (local time)
-function formatDateForInput(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  const hours = String(date.getHours()).padStart(2, '0');
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
-}
 
 // Get default date (tomorrow at noon)
 function getDefaultTargetDate(): Date {
@@ -84,17 +76,17 @@ export function CountdownForm({
     }
   };
 
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleDateChange = (date: Date) => {
     setFormData({
       ...formData,
-      targetDate: new Date(e.target.value),
+      targetDate: date,
     });
   };
 
-  const getMinDateTime = () => {
+  const getMinDate = () => {
     const now = new Date();
     now.setMinutes(now.getMinutes() + 1);
-    return formatDateForInput(now);
+    return now;
   };
 
   return (
@@ -138,20 +130,12 @@ export function CountdownForm({
         />
       </div>
 
-      <div>
-        <label htmlFor="targetDate" className="block text-sm font-medium text-gray-700">
-          Target Date & Time *
-        </label>
-        <input
-          id="targetDate"
-          type="datetime-local"
-          value={formatDateForInput(formData.targetDate)}
-          onChange={handleDateChange}
-          min={getMinDateTime()}
-          className="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-indigo-500"
-          required
-        />
-      </div>
+      <DateTimePicker
+        value={formData.targetDate}
+        onChange={handleDateChange}
+        minDate={getMinDate()}
+        label="Target Date & Time *"
+      />
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
