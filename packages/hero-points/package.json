@@ -1,0 +1,37 @@
+{
+  "name": "@zhero/hero-points",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./service": {
+      "types": "./src/lib/service.ts",
+      "import": "./src/lib/service.ts",
+      "default": "./src/lib/service.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "test:watch": "vitest --watch"
+  },
+  "dependencies": {
+    "@zhero/database": "workspace:*",
+    "@paralleldrive/cuid2": "^2.2.2",
+    "@trpc/server": "^10.45.2",
+    "drizzle-orm": "^0.38.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  }
+}

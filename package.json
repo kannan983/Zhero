@@ -1,0 +1,24 @@
+{
+  "name": "zhero",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Countdown timer app with a countdown to your moment",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @zhero/web dev",
+    "build": "pnpm --filter @zhero/web build",
+    "start": "pnpm --filter @zhero/web start",
+    "lint": "pnpm --filter '**' lint",
+    "test": "pnpm --filter '**' test",
+    "test:watch": "pnpm --filter '**' test:watch",
+    "db:migrate": "pnpm --filter @zhero/database migrate",
+    "db:push": "pnpm --filter @zhero/database push",
+    "db:studio": "pnpm --filter @zhero/database studio"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
