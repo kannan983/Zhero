@@ -35,19 +35,6 @@ export interface CompletionModalProps {
  * - Loading and error states
  * - Accessible with keyboard navigation
  * - Auto-focus on password input
- *
- * @example
- * ```tsx
- * <CompletionModal
- *   isOpen={showModal}
- *   onClose={() => setShowModal(false)}
- *   onComplete={async (password) => {
- *     await completeCountdown({ id, password });
- *   }}
- *   countdownTitle="New Year's Resolution"
- *   isEarly={true}
- * />
- * ```
  */
 export const CompletionModal = memo(function CompletionModal({
   isOpen,
@@ -115,20 +102,20 @@ export const CompletionModal = memo(function CompletionModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        {/* Overlay */}
+        {/* Overlay with blur */}
         <Dialog.Overlay
           className={cn(
-            'fixed inset-0 z-50 bg-black/50',
+            'fixed inset-0 z-50 bg-black/60 backdrop-blur-md',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0'
           )}
         />
 
-        {/* Content */}
+        {/* Content with glass morphism */}
         <Dialog.Content
           className={cn(
             'fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2',
-            'bg-white dark:bg-gray-900 rounded-lg shadow-lg p-6',
+            'card-glass p-8',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
             'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -137,52 +124,67 @@ export const CompletionModal = memo(function CompletionModal({
           )}
           aria-describedby="completion-modal-description"
         >
-          {/* Header */}
-          <Dialog.Title className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            Complete Countdown
-          </Dialog.Title>
+          {/* Header with icon */}
+          <div className="text-center mb-6">
+            <div className={cn(
+              'inline-flex items-center justify-center w-16 h-16 rounded-2xl text-3xl mb-4 shadow-lg',
+              isEarly
+                ? 'bg-gradient-to-br from-green-500 to-emerald-600'
+                : 'gradient-btn-primary'
+            )}>
+              {isEarly ? (
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              ) : (
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              )}
+            </div>
+            <Dialog.Title className="text-2xl font-bold text-foreground mb-2">
+              {isEarly ? 'Complete Early!' : 'Complete Countdown'}
+            </Dialog.Title>
 
-          <Dialog.Description
-            id="completion-modal-description"
-            className="text-sm text-gray-600 dark:text-gray-400 mb-4"
-          >
-            {isEarly ? (
-              <>
-                You&apos;re completing{' '}
-                <span className="font-medium text-gray-900 dark:text-white">
-                  &quot;{countdownTitle}&quot;
-                </span>{' '}
-                early. Great job!
-              </>
-            ) : (
-              <>
-                Ready to complete{' '}
-                <span className="font-medium text-gray-900 dark:text-white">
-                  &quot;{countdownTitle}&quot;
-                </span>
-                ?
-              </>
-            )}
-          </Dialog.Description>
+            <Dialog.Description
+              id="completion-modal-description"
+              className="text-sm text-muted-foreground"
+            >
+              {isEarly ? (
+                <>
+                  You&apos;re completing{' '}
+                  <span className="font-semibold gradient-text">
+                    &quot;{countdownTitle}&quot;
+                  </span>{' '}
+                  ahead of schedule. Nice work!
+                </>
+              ) : (
+                <>
+                  Ready to complete{' '}
+                  <span className="font-semibold gradient-text">
+                    &quot;{countdownTitle}&quot;
+                  </span>
+                  ?
+                </>
+              )}
+            </Dialog.Description>
+          </div>
 
           {/* Early completion badge */}
           {isEarly && (
-            <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-              <div className="flex items-center gap-2">
-                <span
-                  className="text-2xl"
-                  role="img"
-                  aria-label="Party popper"
-                >
-                  🎉
-                </span>
+            <div className="mb-6 p-4 bg-green-500/10 rounded-2xl border border-green-500/20">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-md">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
                 <div>
-                  <p className="text-sm font-medium text-green-800 dark:text-green-200">
+                  <p className="text-sm font-semibold text-green-700 dark:text-green-300">
                     Early Completion Bonus!
                   </p>
                   <p className="text-xs text-green-600 dark:text-green-400">
-                    You&apos;ll earn extra hero points for finishing ahead of
-                    schedule.
+                    You&apos;ll earn extra points for finishing ahead of schedule.
                   </p>
                 </div>
               </div>
@@ -192,63 +194,77 @@ export const CompletionModal = memo(function CompletionModal({
           {/* Form */}
           <form onSubmit={handleSubmit}>
             {/* Password input */}
-            <div className="mb-4">
+            <div className="mb-5">
               <label
                 htmlFor="completion-password"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                className="block text-sm font-medium text-foreground mb-2"
               >
                 Enter your password to confirm
               </label>
-              <Input
-                id="completion-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Your password"
-                disabled={isLoading}
-                autoFocus
-                autoComplete="current-password"
-                className={cn(
-                  error && 'border-red-500 focus-visible:ring-red-500'
-                )}
-              />
+              <div className="relative">
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <Input
+                  id="completion-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Your password"
+                  disabled={isLoading}
+                  autoFocus
+                  autoComplete="current-password"
+                  className={cn(
+                    'input-modern pl-12',
+                    error && 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                  )}
+                />
+              </div>
             </div>
 
             {/* Error message */}
             {error && (
               <div
-                className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800"
+                className="mb-5 p-4 bg-destructive/10 rounded-xl border border-destructive/20"
                 role="alert"
               >
-                <p className="text-sm text-red-800 dark:text-red-200">
-                  {error}
-                </p>
+                <div className="flex items-center gap-2">
+                  <svg className="w-4 h-4 text-destructive" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <p className="text-sm text-destructive font-medium">
+                    {error}
+                  </p>
+                </div>
               </div>
             )}
 
             {/* Actions */}
-            <div className="flex gap-3 justify-end">
+            <div className="flex gap-3 justify-end pt-2">
               <Button
                 type="button"
                 variant="outline"
                 onClick={handleClose}
                 disabled={isLoading}
+                className="btn-modern px-6"
               >
                 Cancel
               </Button>
-              <Button
+              <button
                 type="submit"
                 disabled={isLoading || !password.trim()}
                 className={cn(
-                  isEarly
-                    ? 'bg-green-600 hover:bg-green-700'
-                    : 'bg-blue-600 hover:bg-blue-700'
+                  'btn-gradient px-6 disabled:opacity-50',
+                  isEarly && 'bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700'
                 )}
+                style={isEarly ? { background: 'linear-gradient(135deg, #22c55e 0%, #059669 100%)' } : undefined}
               >
                 {isLoading ? (
-                  <>
+                  <span className="flex items-center gap-2">
                     <svg
-                      className="animate-spin -ml-1 mr-2 h-4 w-4"
+                      className="animate-spin h-5 w-5"
                       fill="none"
                       viewBox="0 0 24 24"
                     >
@@ -266,12 +282,17 @@ export const CompletionModal = memo(function CompletionModal({
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                       />
                     </svg>
-                    Completing...
-                  </>
+                    Processing...
+                  </span>
                 ) : (
-                  'Complete Countdown'
+                  <span className="flex items-center gap-2">
+                    <span>Complete</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
                 )}
-              </Button>
+              </button>
             </div>
           </form>
 
@@ -280,9 +301,11 @@ export const CompletionModal = memo(function CompletionModal({
             <button
               type="button"
               className={cn(
-                'absolute top-4 right-4 p-1 rounded-full',
-                'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300',
-                'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500'
+                'absolute top-6 right-6 p-2 rounded-xl',
+                'text-muted-foreground hover:text-foreground',
+                'hover:bg-muted/50',
+                'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary',
+                'transition-all duration-200'
               )}
               aria-label="Close"
               disabled={isLoading}

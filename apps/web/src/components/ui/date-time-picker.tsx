@@ -163,38 +163,40 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {label && (
-        <label className="block text-sm font-medium text-gray-700">{label}</label>
+        <label className="block text-sm font-medium text-[hsl(var(--text-primary))]">{label}</label>
       )}
 
       {/* Selected Date Display */}
       <div
         onClick={() => setShowCalendar(!showCalendar)}
-        className="cursor-pointer bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-lg p-3 hover:border-indigo-400 transition-all"
+        className="cursor-pointer bg-gradient-to-r from-[hsl(var(--cyan-500)/0.1)] to-[hsl(var(--cyan-400)/0.05)] border border-[hsl(var(--cyan-400)/0.3)] rounded-xl p-4 hover:border-[hsl(var(--cyan-400)/0.5)] transition-all group"
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="text-xl">📅</div>
+          <div className="flex items-center gap-3">
+            <div className="text-2xl">📅</div>
             <div>
-              <p className="text-base font-semibold text-gray-900">{formatDisplayDate()}</p>
-              <p className="text-xs text-gray-500">Click to change</p>
+              <p className="text-lg font-semibold text-[hsl(var(--text-primary))]">{formatDisplayDate()}</p>
+              <p className="text-xs text-[hsl(var(--text-muted))]">Click to change</p>
             </div>
           </div>
-          <div className="text-lg text-gray-400">{showCalendar ? '▲' : '▼'}</div>
+          <div className="text-lg text-[hsl(var(--text-muted))] group-hover:text-[hsl(var(--cyan-400))] transition-colors">
+            {showCalendar ? '▲' : '▼'}
+          </div>
         </div>
       </div>
 
       {/* Quick Select Buttons */}
-      <div className="space-y-1">
-        <p className="text-xs font-medium text-gray-600">Quick Select</p>
-        <div className="flex flex-wrap gap-1.5">
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-[hsl(var(--text-muted))]">Quick Select</p>
+        <div className="flex flex-wrap gap-2">
           {QUICK_OPTIONS.map((option) => (
             <button
               key={option.label}
               type="button"
               onClick={() => handleQuickSelect(option)}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-white border border-gray-200 rounded-full hover:border-indigo-400 hover:bg-indigo-50 transition-all text-xs font-medium text-gray-700"
+              className="flex items-center gap-1.5 px-3 py-2 bg-[hsl(var(--bg-elevated))] border border-[hsl(var(--border-subtle))] rounded-full hover:border-[hsl(var(--cyan-400)/0.5)] hover:bg-[hsl(var(--cyan-400)/0.1)] transition-all text-xs font-medium text-[hsl(var(--text-secondary))] hover:text-[hsl(var(--cyan-300))]"
             >
               <span className="text-sm">{option.icon}</span>
               <span>{option.label}</span>
@@ -205,34 +207,34 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
 
       {/* Calendar Panel */}
       {showCalendar && (
-        <div className="bg-white border border-gray-200 rounded-lg p-2 shadow-lg space-y-1 animate-in slide-in-from-top-2 duration-200 max-w-xs">
+        <div className="bg-[hsl(var(--bg-elevated))] border border-[hsl(var(--border-subtle))] rounded-xl p-3 space-y-2 animate-fade-in max-w-xs">
           {/* Month/Year Navigation */}
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => navigateMonth(-1)}
-              className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-base"
+              className="p-2 hover:bg-[hsl(var(--bg-subtle))] rounded-lg transition-colors text-[hsl(var(--text-secondary))] hover:text-[hsl(var(--cyan-400))]"
             >
               ←
             </button>
-            <h3 className="text-sm font-semibold text-gray-900">
+            <h3 className="text-sm font-semibold text-[hsl(var(--text-primary))]">
               {MONTHS[viewMonth]} {viewYear}
             </h3>
             <button
               type="button"
               onClick={() => navigateMonth(1)}
-              className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-base"
+              className="p-2 hover:bg-[hsl(var(--bg-subtle))] rounded-lg transition-colors text-[hsl(var(--text-secondary))] hover:text-[hsl(var(--cyan-400))]"
             >
               →
             </button>
           </div>
 
           {/* Weekday Headers */}
-          <div className="grid grid-cols-7 gap-0.5">
+          <div className="grid grid-cols-7 gap-1">
             {WEEKDAYS.map((day) => (
               <div
                 key={day}
-                className="text-center text-[10px] font-medium text-gray-500 py-1"
+                className="text-center text-[10px] font-medium text-[hsl(var(--text-muted))] py-1"
               >
                 {day}
               </div>
@@ -240,7 +242,7 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
           </div>
 
           {/* Calendar Grid */}
-          <div className="grid grid-cols-7 gap-0.5">
+          <div className="grid grid-cols-7 gap-1">
             {calendarDays.map((day, index) => (
               <div key={index} className="aspect-square">
                 {day && (
@@ -248,14 +250,14 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
                     type="button"
                     onClick={() => !isDateDisabled(day) && handleDateSelect(day)}
                     disabled={isDateDisabled(day)}
-                    className={`w-full h-full flex items-center justify-center rounded text-xs font-medium transition-all
+                    className={`w-full h-full flex items-center justify-center rounded-lg text-xs font-medium transition-all
                       ${isSelected(day)
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-gradient-to-br from-[hsl(var(--cyan-500))] to-[hsl(var(--cyan-600))] text-[hsl(var(--bg-base))] glow-cyan'
                         : isToday(day)
-                          ? 'bg-indigo-100 text-indigo-700 border border-indigo-300'
+                          ? 'bg-[hsl(var(--cyan-400)/0.15)] text-[hsl(var(--cyan-300))] border border-[hsl(var(--cyan-400)/0.3)]'
                           : isDateDisabled(day)
-                            ? 'text-gray-300 cursor-not-allowed'
-                            : 'text-gray-700 hover:bg-gray-100'
+                            ? 'text-[hsl(var(--text-dim))] cursor-not-allowed opacity-40'
+                            : 'text-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--bg-subtle))] hover:text-[hsl(var(--text-primary))]'
                       }`}
                   >
                     {day}
@@ -268,25 +270,25 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
       )}
 
       {/* Time Selection */}
-      <div className="space-y-2">
-        <p className="text-xs font-medium text-gray-600">Select Time</p>
+      <div className="space-y-3">
+        <p className="text-xs font-medium text-[hsl(var(--text-muted))]">Select Time</p>
 
         {/* Popular Times */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {POPULAR_TIMES.map((time) => (
             <button
               key={time.label}
               type="button"
               onClick={() => handleTimeSelect(time)}
-              className={`flex items-center gap-1 px-2 py-1.5 border rounded-lg transition-all text-xs font-medium
+              className={`flex items-center gap-1.5 px-3 py-2 border rounded-xl transition-all text-xs font-medium
                 ${selectedDate.hour === time.hour && selectedDate.minute === time.minute
-                  ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                  : 'border-gray-200 bg-white text-gray-700 hover:border-indigo-300'
+                  ? 'border-[hsl(var(--cyan-400)/0.5)] bg-[hsl(var(--cyan-400)/0.15)] text-[hsl(var(--cyan-300))] glow-cyan'
+                  : 'border-[hsl(var(--border-subtle))] bg-[hsl(var(--bg-elevated))] text-[hsl(var(--text-secondary))] hover:border-[hsl(var(--cyan-400)/0.3)] hover:text-[hsl(var(--text-primary))]'
                 }`}
             >
               <span className="text-sm">{time.icon}</span>
               <span>{time.label}</span>
-              <span className="text-gray-400 text-xs">
+              <span className="text-[hsl(var(--text-muted))] text-[10px]">
                 {time.hour > 12 ? time.hour - 12 : time.hour}{time.hour >= 12 ? 'pm' : 'am'}
               </span>
             </button>
@@ -294,36 +296,36 @@ export function DateTimePicker({ value, onChange, minDate, label }: DateTimePick
         </div>
 
         {/* Custom Time Picker */}
-        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2">
-          <span className="text-base">⏰</span>
-          <div className="flex items-center gap-1">
+        <div className="flex items-center gap-3 bg-[hsl(var(--bg-subtle))] rounded-xl p-3">
+          <span className="text-lg">⏰</span>
+          <div className="flex items-center gap-2">
             {/* Hour Selector */}
             <select
               value={selectedDate.hour}
               onChange={(e) => handleHourChange(parseInt(e.target.value))}
-              className="bg-white border border-gray-200 rounded-md px-2 py-1 text-sm font-semibold text-gray-900 focus:border-indigo-500 focus:ring-indigo-500"
+              className="bg-[hsl(var(--bg-elevated))] border border-[hsl(var(--border-subtle))] rounded-lg px-3 py-2 text-sm font-semibold text-[hsl(var(--text-primary))] focus:border-[hsl(var(--cyan-400)/0.5)] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--cyan-400)/0.2)] appearance-none cursor-pointer"
             >
               {Array.from({ length: 24 }, (_, i) => (
-                <option key={i} value={i}>
+                <option key={i} value={i} className="bg-[hsl(var(--bg-surface))] text-[hsl(var(--text-primary))]">
                   {String(i).padStart(2, '0')}
                 </option>
               ))}
             </select>
-            <span className="text-base font-bold text-gray-400">:</span>
+            <span className="text-lg font-bold text-[hsl(var(--text-muted))]">:</span>
             {/* Minute Selector */}
             <select
               value={selectedDate.minute}
               onChange={(e) => handleMinuteChange(parseInt(e.target.value))}
-              className="bg-white border border-gray-200 rounded-md px-2 py-1 text-sm font-semibold text-gray-900 focus:border-indigo-500 focus:ring-indigo-500"
+              className="bg-[hsl(var(--bg-elevated))] border border-[hsl(var(--border-subtle))] rounded-lg px-3 py-2 text-sm font-semibold text-[hsl(var(--text-primary))] focus:border-[hsl(var(--cyan-400)/0.5)] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--cyan-400)/0.2)] appearance-none cursor-pointer"
             >
               {[0, 15, 30, 45].map((min) => (
-                <option key={min} value={min}>
+                <option key={min} value={min} className="bg-[hsl(var(--bg-surface))] text-[hsl(var(--text-primary))]">
                   {String(min).padStart(2, '0')}
                 </option>
               ))}
             </select>
           </div>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-[hsl(var(--text-muted))] font-medium">
             {selectedDate.hour >= 12 ? 'PM' : 'AM'}
           </span>
         </div>

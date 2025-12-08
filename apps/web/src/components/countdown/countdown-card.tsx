@@ -60,68 +60,40 @@ function calculateTimeRemaining(targetDate: Date): TimeRemaining {
 interface TimeUnitProps {
   value: number;
   label: string;
-  color: string;
-  isExpired?: boolean;
   urgency?: 'normal' | 'warning' | 'danger';
-  pulseSeconds?: boolean;
 }
 
-function TimeUnit({
-  value,
-  label,
-  color,
-  isExpired = false,
-  urgency = 'normal',
-  pulseSeconds = false,
-}: TimeUnitProps) {
-  const getBgColor = () => {
-    if (isExpired) return '#FEE2E2'; // red-100
+function TimeUnit({ value, label, urgency = 'normal' }: TimeUnitProps) {
+  const getStyles = () => {
     switch (urgency) {
       case 'danger':
-        return '#FEE2E2'; // red-100
+        return {
+          box: 'border-[hsl(var(--coral-500)/0.5)] glow-coral',
+          number: 'text-[hsl(var(--coral-400))]'
+        };
       case 'warning':
-        return '#FEF3C7'; // yellow-100
+        return {
+          box: 'border-[hsl(var(--warning-500)/0.4)] glow-warning',
+          number: 'text-[hsl(var(--warning-400))]'
+        };
       default:
-        return `${color}15`;
+        return {
+          box: 'border-[hsl(var(--cyan-400)/0.3)]',
+          number: 'text-[hsl(var(--cyan-300))]'
+        };
     }
   };
 
-  const getTextColor = () => {
-    if (isExpired) return '#B91C1C'; // red-700
-    switch (urgency) {
-      case 'danger':
-        return '#DC2626'; // red-600
-      case 'warning':
-        return '#D97706'; // amber-600
-      default:
-        return color;
-    }
-  };
-
-  // Slow breathing animation only for warning/danger states (accessibility-friendly)
-  const breathingStyle = pulseSeconds && urgency !== 'normal' ? {
-    animation: 'breathe 3s ease-in-out infinite',
-  } : {};
+  const styles = getStyles();
 
   return (
-    <div className="flex flex-col items-center">
-      <style jsx>{`
-        @keyframes breathe {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.85; transform: scale(0.98); }
-        }
-      `}</style>
-      <div
-        className="text-3xl font-bold tabular-nums min-w-[60px] text-center py-2 px-3 rounded-lg transition-all duration-300"
-        style={{
-          backgroundColor: getBgColor(),
-          color: getTextColor(),
-          ...breathingStyle,
-        }}
-      >
-        {String(value).padStart(2, '0')}
+    <div className="timer-digit">
+      <div className={`timer-box ${styles.box}`}>
+        <span className={`timer-number ${styles.number}`}>
+          {String(value).padStart(2, '0')}
+        </span>
       </div>
-      <span className="text-xs text-gray-500 mt-1 uppercase tracking-wide">{label}</span>
+      <span className="timer-label">{label}</span>
     </div>
   );
 }
@@ -139,32 +111,24 @@ export function CountdownCard({
     calculateTimeRemaining(countdown.targetDate)
   );
   const [showCelebration, setShowCelebration] = useState(false);
-  const [prevSeconds, setPrevSeconds] = useState(timeLeft.seconds);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        const next = calculateTimeRemaining(countdown.targetDate);
-        setPrevSeconds(prev.seconds);
-        return next;
-      });
+      setTimeLeft(calculateTimeRemaining(countdown.targetDate));
     }, 1000);
 
     return () => clearInterval(timer);
   }, [countdown.targetDate]);
 
-  // Calculate time REMAINING percentage (100% → 0% as deadline approaches)
-  // This gives a sense of urgency - bar depletes as time runs out
+  // Calculate remaining percentage
   const targetTime = new Date(countdown.targetDate).getTime();
   const createdTime = countdown.createdAt ? new Date(countdown.createdAt).getTime() : 0;
   const nowTime = new Date().getTime();
   const totalDuration = targetTime - createdTime;
   const remaining = targetTime - nowTime;
 
-  // Calculate remaining percentage (starts at 100%, goes to 0%)
   let remainingPercent: number;
   if (!createdTime || totalDuration <= 0 || isNaN(totalDuration)) {
-    // Fallback: show remaining based on hours left
     const hoursLeft = timeLeft.totalSeconds / 3600;
     if (hoursLeft < 1) remainingPercent = 5;
     else if (hoursLeft < 6) remainingPercent = 20;
@@ -175,81 +139,84 @@ export function CountdownCard({
     remainingPercent = Math.min(100, Math.max(0, (remaining / totalDuration) * 100));
   }
 
-  // If expired, show 0%
   if (timeLeft.isExpired) {
     remainingPercent = 0;
   }
 
-  // Determine status and urgency
-  const getStatusAndUrgency = () => {
-    if (timeLeft.isExpired) {
-      return {
-        status: { label: 'Expired', color: 'bg-red-100 text-red-700' },
-        urgency: 'danger' as const,
-      };
-    }
-    if (timeLeft.days === 0 && timeLeft.hours < 1) {
-      return {
-        status: { label: 'Less than 1h', color: 'bg-red-100 text-red-700' },
-        urgency: 'danger' as const,
-      };
-    }
-    if (timeLeft.days === 0 && timeLeft.hours < 6) {
-      return {
-        status: { label: 'Less than 6h', color: 'bg-orange-100 text-orange-700' },
-        urgency: 'warning' as const,
-      };
-    }
-    if (timeLeft.days === 0 && timeLeft.hours < 24) {
-      return {
-        status: { label: 'Less than 24h', color: 'bg-yellow-100 text-yellow-700' },
-        urgency: 'warning' as const,
-      };
-    }
-    return {
-      status: { label: 'On Track', color: 'bg-green-100 text-green-700' },
-      urgency: 'normal' as const,
-    };
+  // Determine urgency level
+  const getUrgency = (): 'normal' | 'warning' | 'danger' => {
+    if (timeLeft.isExpired) return 'danger';
+    if (timeLeft.days === 0 && timeLeft.hours < 1) return 'danger';
+    if (timeLeft.days === 0 && timeLeft.hours < 6) return 'warning';
+    if (timeLeft.days === 0 && timeLeft.hours < 24) return 'warning';
+    return 'normal';
   };
 
-  const { status, urgency } = getStatusAndUrgency();
-  const pulseSeconds = timeLeft.seconds !== prevSeconds && urgency !== 'normal';
+  const urgency = getUrgency();
 
+  // Status badge config
+  const getStatusBadge = () => {
+    if (timeLeft.isExpired) {
+      return { label: 'Overdue', className: 'badge-danger' };
+    }
+    if (timeLeft.days === 0 && timeLeft.hours < 1) {
+      return { label: 'Final Hour', className: 'badge-danger' };
+    }
+    if (timeLeft.days === 0 && timeLeft.hours < 6) {
+      return { label: 'Urgent', className: 'badge-warning' };
+    }
+    if (timeLeft.days === 0 && timeLeft.hours < 24) {
+      return { label: 'Due Today', className: 'badge-warning' };
+    }
+    return { label: 'Active', className: 'badge-cyan' };
+  };
+
+  const statusBadge = getStatusBadge();
+
+  // Progress bar class
+  const getProgressClass = () => {
+    if (urgency === 'danger') return 'progress-danger';
+    if (urgency === 'warning') return 'progress-warning';
+    return 'progress-cyan';
+  };
+
+  // Completed state
   if (countdown.isCompleted) {
     return (
       <>
         <Confetti isActive={showCelebration} color={countdown.color} />
-        <div
-          className="rounded-xl p-5 border-2 bg-gradient-to-br from-green-50 to-emerald-50 animate-in fade-in zoom-in-95 duration-500"
-          style={{ borderColor: countdown.color }}
-        >
+        <div className="card-dark p-6 border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent animate-fade-in">
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 {countdown.icon && <span className="text-2xl">{countdown.icon}</span>}
-                <h3 className="font-semibold text-lg text-gray-900">{countdown.title}</h3>
-                <span className="text-2xl">✨</span>
+                <h3 className="font-semibold font-display text-lg text-[hsl(var(--text-primary))]">{countdown.title}</h3>
               </div>
               {countdown.description && (
-                <p className="text-sm text-gray-600 mt-1">{countdown.description}</p>
+                <p className="text-sm text-[hsl(var(--text-muted))] mt-1">{countdown.description}</p>
               )}
-              <div className="mt-3 space-y-1">
-                <p className="text-sm font-medium text-green-700">
-                  ✓ Completed {countdown.completedEarly ? 'early' : 'on time'}
-                </p>
+              <div className="mt-4 space-y-1.5">
+                <span className="badge-success inline-flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Completed {countdown.completedEarly ? 'early' : 'on time'}
+                </span>
                 {heroPoints !== undefined && (
-                  <p className="text-sm text-green-600 animate-bounce">
-                    +{heroPoints} hero point{heroPoints !== 1 ? 's' : ''} earned
+                  <p className="text-sm text-emerald-400 font-medium font-mono flex items-center gap-1.5">
+                    <span className="text-lg">+{heroPoints}</span> points earned
                   </p>
                 )}
               </div>
             </div>
             <button
               onClick={() => onDelete?.(countdown.id)}
-              className="p-2 hover:bg-green-200 rounded-lg transition-colors"
-              title="Delete"
+              className="p-2 hover:bg-[hsl(var(--coral-500)/0.1)] rounded-xl transition-colors text-[hsl(var(--text-muted))] hover:text-[hsl(var(--coral-400))]"
+              title="Remove"
             >
-              🗑️
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
             </button>
           </div>
         </div>
@@ -258,144 +225,118 @@ export function CountdownCard({
   }
 
   return (
-    <div
-      className={`rounded-xl p-5 border-2 transition-all ${
-        timeLeft.isExpired
-          ? 'bg-red-50 hover:shadow-md'
-          : 'bg-white hover:shadow-lg'
-      }`}
-      style={{
-        borderColor: timeLeft.isExpired ? '#DC2626' : countdown.color,
-      }}
-    >
+    <div className={`card-glow p-6 transition-all duration-300 ${urgency === 'danger' ? 'animate-pulse-soft' : ''}`}>
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            {countdown.icon && <span className="text-2xl">{countdown.icon}</span>}
-            <h3 className="font-semibold text-lg text-gray-900">{countdown.title}</h3>
-            {countdown.isPinned && <span title="Pinned">📌</span>}
-            <span className={`text-xs px-2 py-1 rounded-full ${status.color}`}>
-              {status.label}
-            </span>
+            {countdown.icon && <span className="text-2xl flex-shrink-0">{countdown.icon}</span>}
+            <h3 className="font-semibold font-display text-lg text-[hsl(var(--text-primary))] truncate">{countdown.title}</h3>
+            {countdown.isPinned && (
+              <span className="text-[hsl(var(--cyan-400))] flex-shrink-0" title="Pinned">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                </svg>
+              </span>
+            )}
           </div>
           {countdown.description && (
-            <p className="text-sm text-gray-600 mt-1">{countdown.description}</p>
+            <p className="text-sm text-[hsl(var(--text-muted))] mt-1 line-clamp-2">{countdown.description}</p>
           )}
         </div>
-        <div className="flex gap-1">
+        <div className="flex gap-1 flex-shrink-0 ml-2">
           <button
             onClick={() => countdown.isPinned ? onUnpin?.(countdown.id) : onPin?.(countdown.id)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-[hsl(var(--bg-subtle))] rounded-xl transition-colors text-[hsl(var(--text-muted))] hover:text-[hsl(var(--cyan-400))]"
             title={countdown.isPinned ? 'Unpin' : 'Pin'}
           >
-            {countdown.isPinned ? '📌' : '📍'}
+            <svg className="w-5 h-5" fill={countdown.isPinned ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+            </svg>
           </button>
           <button
             onClick={() => onDelete?.(countdown.id)}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-[hsl(var(--coral-500)/0.1)] rounded-xl transition-colors text-[hsl(var(--text-muted))] hover:text-[hsl(var(--coral-400))]"
             title="Delete"
           >
-            🗑️
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
           </button>
         </div>
       </div>
 
-      {/* Countdown Display */}
-      <div className="flex justify-center gap-3 py-4">
-        <TimeUnit
-          value={timeLeft.days}
-          label="Days"
-          color={countdown.color}
-          isExpired={timeLeft.isExpired}
-          urgency={urgency}
-        />
-        <span
-          className={`text-2xl font-bold self-start mt-2 transition-colors duration-300 ${
-            urgency === 'danger' ? 'text-red-400' : 'text-gray-300'
-          }`}
-        >
-          :
+      {/* Status Badge */}
+      <div className="mb-4">
+        <span className={statusBadge.className}>
+          {urgency === 'danger' && (
+            <span className="w-1.5 h-1.5 rounded-full bg-current mr-1.5 animate-pulse" />
+          )}
+          {statusBadge.label}
         </span>
-        <TimeUnit
-          value={timeLeft.hours}
-          label="Hours"
-          color={countdown.color}
-          isExpired={timeLeft.isExpired}
-          urgency={urgency}
-        />
-        <span
-          className={`text-2xl font-bold self-start mt-2 transition-colors duration-300 ${
-            urgency === 'danger' ? 'text-red-400' : 'text-gray-300'
-          }`}
-        >
-          :
-        </span>
-        <TimeUnit
-          value={timeLeft.minutes}
-          label="Mins"
-          color={countdown.color}
-          isExpired={timeLeft.isExpired}
-          urgency={urgency}
-        />
-        <span
-          className={`text-2xl font-bold self-start mt-2 transition-colors duration-300 ${
-            urgency === 'danger' ? 'text-red-400' : 'text-gray-300'
-          }`}
-        >
-          :
-        </span>
-        <TimeUnit
-          value={timeLeft.seconds}
-          label="Secs"
-          color={countdown.color}
-          isExpired={timeLeft.isExpired}
-          urgency={urgency}
-          pulseSeconds={pulseSeconds}
-        />
       </div>
 
-      {/* Progress Bar - shows time REMAINING (depletes as deadline approaches) */}
-      <div className="mb-4">
-        <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+      {/* Countdown Display */}
+      <div className="flex justify-center items-end gap-1 sm:gap-2 py-4 overflow-hidden">
+        <TimeUnit value={timeLeft.days} label="Days" urgency={urgency} />
+        <span className="timer-separator">:</span>
+        <TimeUnit value={timeLeft.hours} label="Hrs" urgency={urgency} />
+        <span className="timer-separator">:</span>
+        <TimeUnit value={timeLeft.minutes} label="Min" urgency={urgency} />
+        <span className="timer-separator hidden sm:block">:</span>
+        <div className="hidden sm:block">
+          <TimeUnit value={timeLeft.seconds} label="Sec" urgency={urgency} />
+        </div>
+      </div>
+
+      {/* Progress Bar */}
+      <div className={`mb-4 ${getProgressClass()}`}>
+        <div className="progress-bar">
           <div
-            className="h-full rounded-full transition-all duration-1000"
-            style={{
-              width: `${Math.max(remainingPercent, 2)}%`,
-              backgroundColor:
-                urgency === 'danger'
-                  ? '#DC2626'
-                  : urgency === 'warning'
-                    ? '#F59E0B'
-                    : countdown.color,
-            }}
+            className="progress-fill"
+            style={{ width: `${Math.max(remainingPercent, 2)}%` }}
           />
         </div>
-        <p className="text-xs text-gray-500 mt-1 text-right">{Math.round(remainingPercent)}% remaining</p>
+        <div className="flex justify-between items-center mt-1.5">
+          <span className="text-xs text-[hsl(var(--text-muted))]">Progress</span>
+          <span className={`text-xs font-mono font-medium ${
+            urgency === 'danger' ? 'text-[hsl(var(--coral-400))]' :
+            urgency === 'warning' ? 'text-[hsl(var(--warning-400))]' :
+            'text-[hsl(var(--text-secondary))]'
+          }`}>{Math.round(remainingPercent)}% remaining</span>
+        </div>
       </div>
 
-      {/* Expired State Message */}
+      {/* Expired Message */}
       {timeLeft.isExpired && (
-        <div className="bg-red-100 border border-red-300 rounded-lg p-3 mb-4">
-          <p className="text-sm text-red-700 font-medium">Time is up!</p>
-          <p className="text-xs text-red-600 mt-1">You can still mark this as complete.</p>
+        <div className="bg-[hsl(var(--coral-500)/0.1)] border border-[hsl(var(--coral-500)/0.2)] rounded-xl p-3 mb-4">
+          <p className="text-sm text-[hsl(var(--coral-400))] font-medium flex items-center gap-2">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Time is up! You can still mark this as complete.
+          </p>
         </div>
       )}
 
-      {/* Action Buttons */}
-      <div className="flex gap-2">
-        <button
-          onClick={() => onComplete?.(countdown.id)}
-          className={`flex-1 py-3 rounded-lg font-medium text-white transition-all hover:opacity-90 active:scale-[0.98] ${
-            timeLeft.isExpired
-              ? 'bg-orange-600 hover:bg-orange-700'
-              : ''
-          }`}
-          style={!timeLeft.isExpired ? { backgroundColor: countdown.color } : undefined}
-        >
+      {/* Action Button */}
+      <button
+        onClick={() => onComplete?.(countdown.id)}
+        className={`w-full py-3.5 rounded-xl font-semibold transition-all duration-300 active:scale-[0.98] relative overflow-hidden group ${
+          timeLeft.isExpired
+            ? 'btn-secondary'
+            : 'btn-primary'
+        }`}
+      >
+        {/* Shine effect */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+        <span className="relative flex items-center justify-center gap-2">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
           {timeLeft.isExpired ? 'Mark Complete (Late)' : 'Mark Complete'}
-        </button>
-      </div>
+        </span>
+      </button>
     </div>
   );
 }

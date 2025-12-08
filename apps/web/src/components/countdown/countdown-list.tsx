@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { CountdownCard } from './countdown-card';
+import { CountdownListItem } from './countdown-list-item';
 
 interface Countdown {
   id: string;
@@ -33,6 +34,7 @@ interface CountdownListProps {
     countdownId: string;
     heroPoints: number;
   } | null;
+  viewMode?: 'grid' | 'list';
 }
 
 export function CountdownList({
@@ -46,6 +48,7 @@ export function CountdownList({
   showArchived = false,
   showCompleted = true,
   completionResult,
+  viewMode = 'grid',
 }: CountdownListProps) {
   const [loading, setLoading] = useState<Set<string>>(new Set());
 
@@ -85,7 +88,7 @@ export function CountdownList({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-2 border-[hsl(var(--cyan-400))] border-t-transparent"></div>
       </div>
     );
   }
@@ -93,102 +96,73 @@ export function CountdownList({
   if (filtered.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 text-lg">No countdowns yet</p>
-        <p className="text-gray-400 text-sm mt-2">
+        <p className="text-[hsl(var(--text-secondary))] text-lg">No countdowns yet</p>
+        <p className="text-[hsl(var(--text-muted))] text-sm mt-2">
           Create your first countdown to get started!
         </p>
       </div>
     );
   }
 
-  // Separate pinned and active
-  const pinned = filtered.filter((c) => c.isPinned && !c.isCompleted);
-  const active = filtered.filter((c) => !c.isPinned && !c.isCompleted);
-  const completed = filtered.filter((c) => c.isCompleted);
+  const renderCountdown = (countdown: Countdown) => {
+    const isItemLoading = loading.has(countdown.id);
+
+    if (viewMode === 'list') {
+      return (
+        <div key={countdown.id} className="relative">
+          {isItemLoading && (
+            <div className="absolute inset-0 bg-[hsl(var(--bg-base)/0.5)] rounded-xl flex items-center justify-center z-10 backdrop-blur-sm">
+              <div className="animate-spin rounded-full h-6 w-6 border-2 border-[hsl(var(--cyan-400))] border-t-transparent"></div>
+            </div>
+          )}
+          <CountdownListItem
+            countdown={countdown}
+            onPin={(id) => handleAction(id, () => onPin?.(id) || Promise.resolve())}
+            onUnpin={(id) => handleAction(id, () => onUnpin?.(id) || Promise.resolve())}
+            onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
+            onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
+            onEdit={onEdit}
+            heroPoints={
+              completionResult?.countdownId === countdown.id
+                ? completionResult.heroPoints
+                : undefined
+            }
+          />
+        </div>
+      );
+    }
+
+    return (
+      <div key={countdown.id} className="relative">
+        {isItemLoading && (
+          <div className="absolute inset-0 bg-[hsl(var(--bg-base)/0.5)] rounded-xl flex items-center justify-center z-10 backdrop-blur-sm">
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-[hsl(var(--cyan-400))] border-t-transparent"></div>
+          </div>
+        )}
+        <CountdownCard
+          countdown={countdown}
+          onPin={(id) => handleAction(id, () => onPin?.(id) || Promise.resolve())}
+          onUnpin={(id) => handleAction(id, () => onUnpin?.(id) || Promise.resolve())}
+          onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
+          onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
+          onEdit={onEdit}
+          heroPoints={
+            completionResult?.countdownId === countdown.id
+              ? completionResult.heroPoints
+              : undefined
+          }
+        />
+      </div>
+    );
+  };
+
+  const containerClass = viewMode === 'grid'
+    ? 'grid grid-cols-1 md:grid-cols-2 gap-4'
+    : 'flex flex-col gap-3';
 
   return (
-    <div className="space-y-6">
-      {pinned.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-            <span>📌</span> Pinned
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pinned.map((countdown) => (
-              <div key={countdown.id} className="relative">
-                {loading.has(countdown.id) && (
-                  <div className="absolute inset-0 bg-white/50 rounded-lg flex items-center justify-center z-10">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
-                  </div>
-                )}
-                <CountdownCard
-                  countdown={countdown}
-                  onPin={(id) => handleAction(id, () => onPin?.(id) || Promise.resolve())}
-                  onUnpin={(id) => handleAction(id, () => onUnpin?.(id) || Promise.resolve())}
-                  onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
-                  onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
-                  onEdit={onEdit}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {active.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-gray-700 mb-3">Active</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {active.map((countdown) => (
-              <div key={countdown.id} className="relative">
-                {loading.has(countdown.id) && (
-                  <div className="absolute inset-0 bg-white/50 rounded-lg flex items-center justify-center z-10">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
-                  </div>
-                )}
-                <CountdownCard
-                  countdown={countdown}
-                  onPin={(id) => handleAction(id, () => onPin?.(id) || Promise.resolve())}
-                  onUnpin={(id) => handleAction(id, () => onUnpin?.(id) || Promise.resolve())}
-                  onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
-                  onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
-                  onEdit={onEdit}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {completed.length > 0 && showCompleted && (
-        <div>
-          <h2 className="text-sm font-semibold text-gray-700 mb-3">✅ Completed</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {completed.map((countdown) => (
-              <div key={countdown.id} className="relative">
-                {loading.has(countdown.id) && (
-                  <div className="absolute inset-0 bg-white/50 rounded-lg flex items-center justify-center z-10">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
-                  </div>
-                )}
-                <CountdownCard
-                  countdown={countdown}
-                  onPin={(id) => handleAction(id, () => onPin?.(id) || Promise.resolve())}
-                  onUnpin={(id) => handleAction(id, () => onUnpin?.(id) || Promise.resolve())}
-                  onComplete={(id) => handleAction(id, () => onComplete?.(id) || Promise.resolve())}
-                  onDelete={(id) => handleAction(id, () => onDelete?.(id) || Promise.resolve())}
-                  onEdit={onEdit}
-                  heroPoints={
-                    completionResult?.countdownId === countdown.id
-                      ? completionResult.heroPoints
-                      : undefined
-                  }
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+    <div className={containerClass}>
+      {filtered.map(renderCountdown)}
     </div>
   );
 }

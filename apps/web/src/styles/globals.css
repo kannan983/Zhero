@@ -2,66 +2,158 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   ZHERO DESIGN SYSTEM - DARK MODE FIRST
+   Modern • Bold • Motivating • Developer-Focused
+
+   Color Philosophy:
+   - Deep navy backgrounds for comfort
+   - Cyan/teal for progress & interactivity
+   - Coral for urgency & attention
+   - Lime green for success & completion
+   ============================================ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142.1 76.2% 36.3%;
-    --radius: 0.5rem;
+    /* ===== BACKGROUND LAYERS (Dark Navy) ===== */
+    --bg-base: 222 47% 5%;        /* #0a0f1a - deepest */
+    --bg-surface: 222 39% 9%;     /* #0d1321 - cards */
+    --bg-elevated: 222 33% 11%;   /* #111827 - modals */
+    --bg-subtle: 220 26% 14%;     /* #1a2332 - hover */
+    --bg-muted: 220 20% 18%;      /* #252f3f - borders */
 
-    /* Timer CSS Variables */
-    --timer-healthy: #22c55e;
-    --timer-warning: #eab308;
-    --timer-danger: #ef4444;
-    --flip-duration: 300ms;
-    --pulse-duration: 2s;
+    /* ===== PRIMARY ACCENT (Cyan/Teal) ===== */
+    --cyan-50: 185 96% 95%;
+    --cyan-100: 185 94% 87%;
+    --cyan-200: 186 94% 76%;
+    --cyan-300: 187 92% 65%;
+    --cyan-400: 188 86% 53%;
+    --cyan-500: 189 94% 43%;      /* Main cyan */
+    --cyan-600: 192 91% 36%;
+    --cyan-700: 193 82% 31%;
+    --cyan-800: 194 78% 25%;
+    --cyan-glow: 188 100% 50%;
 
-    /* Garden CSS Variables - SPEC-GARDEN-001 */
-    --plant-seed: #a3e635;
-    --plant-sprout: #4ade80;
-    --plant-growing: #22c55e;
-    --plant-blooming: #fbbf24;
-    --plant-wilting: #ef4444;
-    --garden-sway-duration: 3s;
-    --garden-pulse-duration: 1.5s;
+    /* ===== SECONDARY ACCENT (Coral/Salmon) ===== */
+    --coral-50: 0 86% 97%;
+    --coral-100: 0 93% 94%;
+    --coral-200: 0 96% 89%;
+    --coral-300: 0 94% 82%;
+    --coral-400: 0 91% 71%;
+    --coral-500: 0 84% 60%;       /* Main coral */
+    --coral-600: 0 72% 51%;
+    --coral-glow: 0 100% 65%;
+
+    /* ===== SUCCESS (Lime/Emerald) ===== */
+    --success-400: 160 84% 39%;
+    --success-500: 160 84% 39%;
+    --success-600: 161 94% 30%;
+    --success-glow: 160 100% 45%;
+
+    /* ===== WARNING (Amber) ===== */
+    --warning-400: 38 92% 50%;
+    --warning-500: 32 95% 44%;
+    --warning-glow: 38 100% 55%;
+
+    /* ===== VIOLET (Accent) ===== */
+    --violet-400: 270 76% 60%;
+    --violet-500: 271 81% 56%;
+    --violet-glow: 270 100% 65%;
+
+    /* ===== TEXT COLORS ===== */
+    --text-primary: 210 40% 98%;   /* #f8fafc */
+    --text-secondary: 215 16% 62%; /* #94a3b8 */
+    --text-muted: 215 14% 45%;     /* #64748b */
+    --text-dim: 217 19% 35%;       /* #475569 */
+
+    /* ===== BORDERS ===== */
+    --border-subtle: 220 13% 18%;
+    --border-default: 220 13% 22%;
+    --border-strong: 220 13% 28%;
+
+    /* ===== SEMANTIC MAPPING ===== */
+    --background: var(--bg-base);
+    --foreground: var(--text-primary);
+    --card: var(--bg-surface);
+    --card-foreground: var(--text-primary);
+    --popover: var(--bg-elevated);
+    --popover-foreground: var(--text-primary);
+    --primary: var(--cyan-400);
+    --primary-foreground: var(--bg-base);
+    --secondary: var(--bg-subtle);
+    --secondary-foreground: var(--text-secondary);
+    --muted: var(--bg-muted);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--coral-500);
+    --accent-foreground: var(--text-primary);
+    --destructive: var(--coral-500);
+    --destructive-foreground: var(--text-primary);
+    --border: var(--border-default);
+    --input: var(--bg-subtle);
+    --ring: var(--cyan-400);
+    --radius: 0.75rem;
+
+    /* ===== FONTS ===== */
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 142.1 70.6% 45.3%;
-    --primary-foreground: 144.9 80.4% 10%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 142.4 71.8% 29.2%;
+  /* Light mode overrides - Early Riser Theme */
+  .light {
+    /* ===== BACKGROUND LAYERS (Warm Cream) ===== */
+    --bg-base: 35 40% 96%;          /* #FDF8F4 - warm cream */
+    --bg-surface: 35 45% 98%;       /* #FEFCFA - almost white */
+    --bg-elevated: 0 0% 100%;       /* #FFFFFF - pure white */
+    --bg-subtle: 30 30% 92%;        /* #F5EDE5 - subtle warm */
+    --bg-muted: 30 25% 88%;         /* #E8DDD2 - muted warm */
+
+    /* ===== PRIMARY ACCENT (Warm Orange/Amber) ===== */
+    --cyan-50: 35 95% 96%;
+    --cyan-100: 35 90% 90%;
+    --cyan-200: 32 85% 78%;
+    --cyan-300: 28 82% 65%;
+    --cyan-400: 24 90% 55%;         /* Warm orange for light mode */
+    --cyan-500: 20 85% 48%;
+    --cyan-600: 16 80% 42%;
+    --cyan-700: 12 75% 35%;
+    --cyan-800: 10 70% 28%;
+    --cyan-glow: 24 100% 55%;
+
+    /* ===== TEXT COLORS ===== */
+    --text-primary: 20 30% 15%;     /* Dark brown-gray */
+    --text-secondary: 20 15% 35%;   /* Medium brown */
+    --text-muted: 20 10% 50%;       /* Muted brown */
+    --text-dim: 20 8% 60%;          /* Light brown */
+
+    /* ===== BORDERS ===== */
+    --border-subtle: 30 20% 88%;
+    --border-default: 30 18% 82%;
+    --border-strong: 30 15% 75%;
+
+    /* ===== SEMANTIC MAPPING ===== */
+    --background: var(--bg-base);
+    --foreground: var(--text-primary);
+    --card: var(--bg-surface);
+    --card-foreground: var(--text-primary);
+    --popover: var(--bg-elevated);
+    --popover-foreground: var(--text-primary);
+    --primary: var(--cyan-400);
+    --primary-foreground: var(--bg-base);
+    --secondary: var(--bg-subtle);
+    --secondary-foreground: var(--text-secondary);
+    --muted: var(--bg-muted);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--coral-500);
+    --accent-foreground: var(--text-primary);
+    --destructive: var(--coral-500);
+    --destructive-foreground: var(--text-primary);
+    --border: var(--border-default);
+    --input: var(--bg-subtle);
+    --ring: var(--cyan-400);
   }
 }
 
@@ -71,46 +163,673 @@
   }
 
   html {
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground;
+    background-color: hsl(var(--bg-base));
+    min-height: 100vh;
+  }
+
+  /* Typography defaults */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
   }
 }
 
-/* Flip Clock Animations */
-@keyframes flipTop {
-  0% {
-    transform: rotateX(0deg);
+/* ============================================
+   BACKGROUND PATTERNS & TEXTURES
+   ============================================ */
+
+@layer utilities {
+  /* Subtle grid pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
-  100% {
-    transform: rotateX(-90deg);
+
+  /* Radial gradient mesh */
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 20% 30%, hsl(var(--cyan-500) / 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, hsl(var(--coral-500) / 0.05) 0px, transparent 50%),
+      radial-gradient(at 40% 80%, hsl(var(--cyan-400) / 0.06) 0px, transparent 50%);
+  }
+
+  /* Noise texture overlay */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+  }
+
+  /* Combined background effect */
+  .bg-zhero {
+    background-color: hsl(var(--bg-base));
+    background-image:
+      radial-gradient(at 20% 30%, hsl(var(--cyan-500) / 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, hsl(var(--coral-500) / 0.06) 0px, transparent 50%),
+      radial-gradient(at 50% 90%, hsl(var(--cyan-400) / 0.08) 0px, transparent 50%),
+      linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
   }
 }
 
-@keyframes flipBottom {
-  0% {
-    transform: rotateX(90deg);
+/* ============================================
+   GLOW EFFECTS
+   ============================================ */
+
+@layer utilities {
+  .glow-cyan {
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.1),
+      0 0 20px hsl(var(--cyan-400) / 0.15),
+      0 0 40px hsl(var(--cyan-400) / 0.1);
   }
-  100% {
-    transform: rotateX(0deg);
+
+  .glow-cyan-lg {
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.15),
+      0 0 30px hsl(var(--cyan-400) / 0.2),
+      0 0 60px hsl(var(--cyan-400) / 0.15);
+  }
+
+  .glow-coral {
+    box-shadow:
+      0 0 0 1px hsl(var(--coral-500) / 0.1),
+      0 0 20px hsl(var(--coral-500) / 0.15),
+      0 0 40px hsl(var(--coral-500) / 0.1);
+  }
+
+  .glow-success {
+    box-shadow:
+      0 0 0 1px hsl(var(--success-500) / 0.1),
+      0 0 20px hsl(var(--success-500) / 0.15),
+      0 0 40px hsl(var(--success-500) / 0.1);
+  }
+
+  .glow-warning {
+    box-shadow:
+      0 0 0 1px hsl(var(--warning-500) / 0.1),
+      0 0 20px hsl(var(--warning-500) / 0.15),
+      0 0 40px hsl(var(--warning-500) / 0.1);
+  }
+
+  /* Text glow */
+  .text-glow-cyan {
+    text-shadow: 0 0 20px hsl(var(--cyan-400) / 0.5);
+  }
+
+  .text-glow-coral {
+    text-shadow: 0 0 20px hsl(var(--coral-500) / 0.5);
   }
 }
 
-/* Danger Pulse Animation for overdue timers */
-@keyframes danger-pulse {
+/* ============================================
+   GRADIENT TEXT
+   ============================================ */
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--cyan-400)) 0%, hsl(var(--coral-400)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, hsl(var(--cyan-300)) 0%, hsl(var(--cyan-500)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--coral-400)) 0%, hsl(var(--warning-400)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-success {
+    background: linear-gradient(135deg, hsl(var(--success-400)) 0%, hsl(var(--cyan-400)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+
+@layer utilities {
+  /* Base dark card */
+  .card-dark {
+    background: hsl(var(--bg-surface));
+    border: 1px solid hsl(var(--border-subtle));
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .card-dark:hover {
+    border-color: hsl(var(--cyan-400) / 0.3);
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.1),
+      0 4px 20px hsl(0 0% 0% / 0.3);
+  }
+
+  /* Glass morphism card */
+  .card-glass {
+    background: hsl(var(--bg-surface) / 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border-subtle) / 0.5);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .card-glass:hover {
+    background: hsl(var(--bg-surface) / 0.9);
+    border-color: hsl(var(--cyan-400) / 0.2);
+  }
+
+  /* Elevated card with glow */
+  .card-glow {
+    background: linear-gradient(135deg, hsl(var(--bg-surface)) 0%, hsl(var(--bg-elevated)) 100%);
+    border: 1px solid hsl(var(--cyan-400) / 0.15);
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.05),
+      0 4px 24px hsl(0 0% 0% / 0.3),
+      inset 0 1px 0 hsl(var(--text-primary) / 0.03);
+    transition: all 0.3s ease;
+  }
+
+  .card-glow:hover {
+    border-color: hsl(var(--cyan-400) / 0.3);
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.1),
+      0 8px 32px hsl(0 0% 0% / 0.4),
+      0 0 20px hsl(var(--cyan-400) / 0.1),
+      inset 0 1px 0 hsl(var(--text-primary) / 0.05);
+    transform: translateY(-2px);
+  }
+
+  /* Interactive card */
+  .card-interactive {
+    @apply card-dark cursor-pointer;
+  }
+
+  .card-interactive:hover {
+    @apply glow-cyan;
+    transform: translateY(-4px);
+  }
+
+  .card-interactive:active {
+    transform: translateY(-2px);
+  }
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+
+@layer utilities {
+  /* Base button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-5 py-2.5 rounded-xl font-semibold;
+    @apply transition-all duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    font-family: var(--font-body);
+  }
+
+  /* Primary button - Cyan */
+  .btn-primary {
+    @apply btn;
+    background: linear-gradient(135deg, hsl(var(--cyan-500)) 0%, hsl(var(--cyan-600)) 100%);
+    color: hsl(var(--bg-base));
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.2),
+      0 2px 8px hsl(var(--cyan-500) / 0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, hsl(var(--cyan-400)) 0%, hsl(var(--cyan-500)) 100%);
+    box-shadow:
+      0 0 0 1px hsl(var(--cyan-400) / 0.3),
+      0 4px 16px hsl(var(--cyan-500) / 0.4),
+      0 0 20px hsl(var(--cyan-400) / 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary button - Coral */
+  .btn-secondary {
+    @apply btn;
+    background: linear-gradient(135deg, hsl(var(--coral-500)) 0%, hsl(var(--coral-600)) 100%);
+    color: white;
+    box-shadow:
+      0 0 0 1px hsl(var(--coral-400) / 0.2),
+      0 2px 8px hsl(var(--coral-500) / 0.3);
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, hsl(var(--coral-400)) 0%, hsl(var(--coral-500)) 100%);
+    box-shadow:
+      0 0 0 1px hsl(var(--coral-400) / 0.3),
+      0 4px 16px hsl(var(--coral-500) / 0.4),
+      0 0 20px hsl(var(--coral-400) / 0.2);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply btn;
+    background: transparent;
+    color: hsl(var(--text-secondary));
+    border: 1px solid hsl(var(--border-default));
+  }
+
+  .btn-ghost:hover {
+    background: hsl(var(--bg-subtle));
+    color: hsl(var(--text-primary));
+    border-color: hsl(var(--cyan-400) / 0.3);
+  }
+
+  /* Outline button */
+  .btn-outline {
+    @apply btn;
+    background: transparent;
+    color: hsl(var(--cyan-400));
+    border: 1px solid hsl(var(--cyan-400) / 0.5);
+  }
+
+  .btn-outline:hover {
+    background: hsl(var(--cyan-400) / 0.1);
+    border-color: hsl(var(--cyan-400));
+    box-shadow: 0 0 20px hsl(var(--cyan-400) / 0.2);
+  }
+
+  /* Success button */
+  .btn-success {
+    @apply btn;
+    background: linear-gradient(135deg, hsl(var(--success-500)) 0%, hsl(var(--success-600)) 100%);
+    color: white;
+  }
+
+  .btn-success:hover {
+    box-shadow:
+      0 0 0 1px hsl(var(--success-400) / 0.3),
+      0 4px 16px hsl(var(--success-500) / 0.4),
+      0 0 20px hsl(var(--success-400) / 0.2);
+    transform: translateY(-1px);
+  }
+}
+
+/* ============================================
+   INPUT STYLES
+   ============================================ */
+
+@layer utilities {
+  .input-dark {
+    @apply w-full px-4 py-3 rounded-xl;
+    background: hsl(var(--bg-subtle));
+    border: 1px solid hsl(var(--border-subtle));
+    color: hsl(var(--text-primary));
+    font-family: var(--font-body);
+    transition: all 0.2s ease;
+  }
+
+  .input-dark::placeholder {
+    color: hsl(var(--text-muted));
+  }
+
+  .input-dark:focus {
+    outline: none;
+    border-color: hsl(var(--cyan-400) / 0.5);
+    box-shadow:
+      0 0 0 3px hsl(var(--cyan-400) / 0.1),
+      0 0 20px hsl(var(--cyan-400) / 0.1);
+  }
+
+  .input-dark:hover:not(:focus) {
+    border-color: hsl(var(--border-strong));
+  }
+
+  /* Input with icon */
+  .input-with-icon {
+    @apply input-dark pl-12;
+  }
+}
+
+/* ============================================
+   BADGE STYLES
+   ============================================ */
+
+@layer utilities {
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full;
+    @apply text-xs font-semibold;
+    font-family: var(--font-body);
+  }
+
+  .badge-cyan {
+    @apply badge;
+    background: hsl(var(--cyan-400) / 0.15);
+    color: hsl(var(--cyan-300));
+    border: 1px solid hsl(var(--cyan-400) / 0.2);
+  }
+
+  .badge-coral {
+    @apply badge;
+    background: hsl(var(--coral-500) / 0.15);
+    color: hsl(var(--coral-300));
+    border: 1px solid hsl(var(--coral-500) / 0.2);
+  }
+
+  .badge-success {
+    @apply badge;
+    background: hsl(var(--success-500) / 0.15);
+    color: hsl(160 84% 60%);
+    border: 1px solid hsl(var(--success-500) / 0.2);
+  }
+
+  .badge-warning {
+    @apply badge;
+    background: hsl(var(--warning-500) / 0.15);
+    color: hsl(38 92% 60%);
+    border: 1px solid hsl(var(--warning-500) / 0.2);
+  }
+
+  .badge-danger {
+    @apply badge;
+    background: hsl(var(--coral-600) / 0.2);
+    color: hsl(var(--coral-300));
+    border: 1px solid hsl(var(--coral-500) / 0.3);
+  }
+
+  .badge-neutral {
+    @apply badge;
+    background: hsl(var(--bg-muted));
+    color: hsl(var(--text-secondary));
+    border: 1px solid hsl(var(--border-default));
+  }
+}
+
+/* ============================================
+   COUNTDOWN TIMER STYLES
+   ============================================ */
+
+@layer utilities {
+  /* Timer digit container */
+  .timer-digit {
+    @apply flex flex-col items-center flex-shrink-0;
+  }
+
+  /* Timer number box - responsive sizing */
+  .timer-box {
+    background: linear-gradient(180deg, hsl(var(--bg-elevated)) 0%, hsl(var(--bg-surface)) 100%);
+    border: 1px solid hsl(var(--border-subtle));
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    min-width: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .timer-box {
+      padding: 0.75rem 1rem;
+      min-width: 4rem;
+    }
+  }
+
+  .timer-box::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: hsl(var(--border-subtle));
+  }
+
+  /* Timer number text - responsive sizing */
+  .timer-number {
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: hsl(var(--text-primary));
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .timer-number {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* Timer label */
+  .timer-label {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: hsl(var(--text-muted));
+    margin-top: 0.375rem;
+  }
+
+  @media (min-width: 640px) {
+    .timer-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+    }
+  }
+
+  /* Timer separator - responsive */
+  .timer-separator {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: hsl(var(--text-dim));
+    margin: 0 0.125rem;
+    align-self: flex-start;
+    padding-top: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .timer-separator {
+      font-size: 2rem;
+      margin: 0 0.25rem;
+      padding-top: 0.75rem;
+    }
+  }
+
+  /* Timer states */
+  .timer-healthy .timer-box {
+    border-color: hsl(var(--cyan-400) / 0.3);
+  }
+
+  .timer-healthy .timer-number {
+    color: hsl(var(--cyan-300));
+  }
+
+  .timer-warning .timer-box {
+    border-color: hsl(var(--warning-500) / 0.4);
+    @apply glow-warning;
+  }
+
+  .timer-warning .timer-number {
+    color: hsl(var(--warning-400));
+  }
+
+  .timer-danger .timer-box {
+    border-color: hsl(var(--coral-500) / 0.5);
+    @apply glow-coral;
+    animation: pulse-danger 2s ease-in-out infinite;
+  }
+
+  .timer-danger .timer-number {
+    color: hsl(var(--coral-400));
+  }
+
+  .timer-completed .timer-box {
+    border-color: hsl(var(--success-500) / 0.4);
+    @apply glow-success;
+  }
+
+  .timer-completed .timer-number {
+    color: hsl(var(--success-400));
+  }
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+@layer utilities {
+  .progress-bar {
+    @apply w-full h-2 rounded-full overflow-hidden;
+    background: hsl(var(--bg-muted));
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  .progress-cyan .progress-fill {
+    background: linear-gradient(90deg, hsl(var(--cyan-500)) 0%, hsl(var(--cyan-400)) 100%);
+  }
+
+  .progress-warning .progress-fill {
+    background: linear-gradient(90deg, hsl(var(--warning-500)) 0%, hsl(var(--warning-400)) 100%);
+  }
+
+  .progress-danger .progress-fill {
+    background: linear-gradient(90deg, hsl(var(--coral-600)) 0%, hsl(var(--coral-500)) 100%);
+  }
+
+  .progress-success .progress-fill {
+    background: linear-gradient(90deg, hsl(var(--success-600)) 0%, hsl(var(--success-400)) 100%);
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-danger {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    box-shadow:
+      0 0 0 1px hsl(var(--coral-500) / 0.3),
+      0 0 15px hsl(var(--coral-500) / 0.2);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    box-shadow:
+      0 0 0 1px hsl(var(--coral-500) / 0.5),
+      0 0 30px hsl(var(--coral-500) / 0.3);
   }
 }
 
-/* Confetti celebration animation */
-@keyframes confetti-fall {
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--cyan-400) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--cyan-400) / 0.5);
+  }
+}
+
+@keyframes countdown-tick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes confetti {
   0% {
     transform: translateY(-100%) rotate(0deg);
     opacity: 1;
@@ -121,635 +840,194 @@
   }
 }
 
-@keyframes confetti-sway {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(20px);
-  }
-}
-
-/* Flash effect for T-0 transition */
-@keyframes flash {
+@keyframes twinkle {
   0%, 100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes firefly {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-20px) translateX(10px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-40px) translateX(-5px);
+  }
+  75% {
+    opacity: 0.8;
+    transform: translateY(-20px) translateX(15px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes reveal-up {
+  from {
     opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Timer glow effects */
-@keyframes timer-glow-healthy {
-  0%, 100% {
-    box-shadow: 0 0 5px var(--timer-healthy);
-  }
-  50% {
-    box-shadow: 0 0 20px var(--timer-healthy);
-  }
-}
-
-@keyframes timer-glow-warning {
-  0%, 100% {
-    box-shadow: 0 0 5px var(--timer-warning);
-  }
-  50% {
-    box-shadow: 0 0 15px var(--timer-warning);
-  }
-}
-
-@keyframes timer-glow-danger {
-  0%, 100% {
-    box-shadow: 0 0 5px var(--timer-danger);
-  }
-  50% {
-    box-shadow: 0 0 25px var(--timer-danger);
-  }
-}
-
-/* Accessibility: Reduce motion for users who prefer it */
-@media (prefers-reduced-motion: reduce) {
-  @keyframes flipTop {
-    0%, 100% {
-      transform: rotateX(0deg);
-    }
-  }
-
-  @keyframes flipBottom {
-    0%, 100% {
-      transform: rotateX(0deg);
-    }
-  }
-
-  @keyframes danger-pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
-    }
-  }
-
-  @keyframes confetti-fall {
-    0%, 100% {
-      transform: none;
-      opacity: 0;
-    }
-  }
-
-  .animate-pulse,
-  .animate-bounce {
-    animation: none;
-  }
-}
-
-/* Utility classes for timer states */
 @layer utilities {
-  .timer-healthy {
-    color: var(--timer-healthy);
+  .animate-fade-in { animation: fade-in 0.3s ease-out; }
+  .animate-slide-up { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .animate-slide-down { animation: slide-down 0.3s ease-out; }
+  .animate-scale-in { animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .animate-float { animation: float 4s ease-in-out infinite; }
+  .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+  .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+  .animate-shimmer { animation: shimmer 2s infinite; }
+  .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .animate-firefly { animation: firefly 6s ease-in-out infinite; }
+  .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+  .animate-reveal-up { animation: reveal-up 0.6s ease-out forwards; }
+
+  /* Stagger classes */
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+@layer utilities {
+  .scrollbar-dark {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--bg-muted)) transparent;
   }
 
-  .timer-warning {
-    color: var(--timer-warning);
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
   }
 
-  .timer-danger {
-    color: var(--timer-danger);
-    animation: danger-pulse var(--pulse-duration) ease-in-out infinite;
+  .scrollbar-dark::-webkit-scrollbar-track {
+    background: transparent;
   }
 
-  .timer-border-healthy {
-    border-color: var(--timer-healthy);
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background: hsl(var(--bg-muted));
+    border-radius: 4px;
   }
 
-  .timer-border-warning {
-    border-color: var(--timer-warning);
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--border-strong));
   }
 
-  .timer-border-danger {
-    border-color: var(--timer-danger);
-    animation: danger-pulse var(--pulse-duration) ease-in-out infinite;
+  .scrollbar-none {
+    scrollbar-width: none;
   }
 
-  .flip-card {
-    perspective: 300px;
-    transform-style: preserve-3d;
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 
 /* ============================================
-   LIVING GARDEN UI SYSTEM - SPEC-GARDEN-001
+   FOCUS STATES
    ============================================ */
 
-/* Plant Animations */
-@keyframes plant-seed-pulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: brightness(1);
+@layer base {
+  :focus-visible {
+    @apply outline-none;
+    box-shadow:
+      0 0 0 2px hsl(var(--bg-base)),
+      0 0 0 4px hsl(var(--cyan-400) / 0.5);
   }
-  50% {
-    transform: scale(1.05);
-    filter: brightness(1.1);
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none;
+    box-shadow:
+      0 0 0 2px hsl(var(--bg-base)),
+      0 0 0 4px hsl(var(--cyan-400) / 0.5);
   }
 }
 
-@keyframes plant-sprout-grow {
-  0%, 100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(1.02);
-  }
-}
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
 
-@keyframes plant-sway {
-  0%, 100% {
-    transform: rotate(-2deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
-}
-
-@keyframes plant-pulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: brightness(1) saturate(1);
-  }
-  50% {
-    transform: scale(1.03);
-    filter: brightness(1.15) saturate(1.2);
-  }
-}
-
-@keyframes plant-wilt {
-  0%, 100% {
-    transform: rotate(0deg) translateY(0);
-    opacity: 1;
-  }
-  50% {
-    transform: rotate(2deg) translateY(2px);
-    opacity: 0.9;
-  }
-}
-
-/* Plant animation classes */
-.animate-plant-seed {
-  animation: plant-seed-pulse 2s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-.animate-plant-sprout {
-  animation: plant-sprout-grow 2.5s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-.animate-plant-sway {
-  animation: plant-sway var(--garden-sway-duration) ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-.animate-plant-pulse {
-  animation: plant-pulse var(--garden-pulse-duration) ease-in-out infinite;
-  transform-origin: center center;
-}
-
-.animate-plant-wilt {
-  animation: plant-wilt 2s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
-/* Weather Effects */
-@keyframes rain-fall {
-  0% {
-    transform: translateY(-10px) translateX(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(100vh) translateX(-20px);
-    opacity: 0;
-  }
-}
-
-@keyframes snow-fall {
-  0% {
-    transform: translateY(-10px) translateX(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) translateX(30px) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes petal-fall {
-  0% {
-    transform: translateY(-20px) translateX(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(100vh) translateX(50px) rotate(720deg);
-    opacity: 0;
-  }
-}
-
-@keyframes leaf-fall {
-  0% {
-    transform: translateY(-20px) translateX(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateY(50vh) translateX(30px) rotate(180deg);
-  }
-  100% {
-    transform: translateY(100vh) translateX(-20px) rotate(540deg);
-    opacity: 0;
-  }
-}
-
-@keyframes particle-fall {
-  0% {
-    transform: translateY(-20px) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes cloud-drift {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100vw);
-  }
-}
-
-@keyframes lightning-flash {
-  0% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 0.3;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes wind-streak {
-  0% {
-    transform: translateX(-100px) rotate(-15deg);
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.15;
-  }
-  100% {
-    transform: translateX(200px) rotate(-15deg);
-    opacity: 0;
-  }
-}
-
-@keyframes mist-drift {
-  0%, 100% {
-    transform: translateX(-5%);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translateX(5%);
-    opacity: 0.5;
-  }
-}
-
-@keyframes heat-shimmer {
-  0%, 100% {
-    transform: translateY(0) scaleY(1);
-  }
-  50% {
-    transform: translateY(-2px) scaleY(1.01);
-  }
-}
-
-@keyframes ray-pulse {
-  0%, 100% {
-    opacity: 0.3;
-    height: 40px;
-  }
-  50% {
-    opacity: 0.5;
-    height: 50px;
-  }
-}
-
-/* Night Garden Effects */
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes firefly-glow {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes firefly-float {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(10px, -15px);
-  }
-  50% {
-    transform: translate(-5px, -25px);
-  }
-  75% {
-    transform: translate(-15px, -10px);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-
-@keyframes aurora-wave {
-  0%, 100% {
-    transform: translateX(-10%) skewX(-5deg);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translateX(10%) skewX(5deg);
-    opacity: 0.4;
-  }
-}
-
-@keyframes shooting-star {
-  0% {
-    transform: translate(0, 0) rotate(-45deg);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  10% {
-    transform: translate(-100px, 100px) rotate(-45deg);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* Butterfly animation */
-@keyframes butterfly-flutter {
-  0%, 100% {
-    transform: translate(0, 0) rotate(-5deg);
-  }
-  25% {
-    transform: translate(20px, -10px) rotate(5deg);
-  }
-  50% {
-    transform: translate(40px, 5px) rotate(-3deg);
-  }
-  75% {
-    transform: translate(20px, -5px) rotate(3deg);
-  }
-}
-
-/* Harvest Animations */
-@keyframes harvest-glow {
-  0% {
-    transform: translate(-50%, -50%) scale(0.5);
-    opacity: 0;
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.2);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.8;
-  }
-}
-
-@keyframes harvest-appear {
-  0% {
-    transform: scale(0) rotate(-180deg);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.2) rotate(10deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
-
-@keyframes harvest-float {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-50px);
-    opacity: 0;
-  }
-}
-
-@keyframes sparkle-burst {
-  0% {
-    transform: rotate(var(--angle, 0deg)) translateX(0);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(var(--angle, 0deg)) translateX(var(--distance, 40px));
-    opacity: 0;
-  }
-}
-
-@keyframes points-appear {
-  0% {
-    transform: translateX(-50%) translateY(20px) scale(0.5);
-    opacity: 0;
-  }
-  50% {
-    transform: translateX(-50%) translateY(-10px) scale(1.1);
-  }
-  100% {
-    transform: translateX(-50%) translateY(0) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes float-up {
-  0% {
-    transform: translateY(0);
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(-30px);
-    opacity: 0;
-  }
-}
-
-/* Animation utility classes */
-.animate-harvest-glow {
-  animation: harvest-glow 0.5s ease-out forwards;
-}
-
-.animate-harvest-appear {
-  animation: harvest-appear 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-.animate-harvest-float {
-  animation: harvest-float 0.5s ease-out forwards;
-}
-
-.animate-sparkle-burst {
-  animation: sparkle-burst 0.8s ease-out forwards;
-}
-
-.animate-points-appear {
-  animation: points-appear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* Season background classes */
-.season-spring {
-  --season-primary: #ec4899;
-  --season-secondary: #f9a8d4;
-  --season-accent: #fdf2f8;
-}
-
-.season-summer {
-  --season-primary: #f59e0b;
-  --season-secondary: #fcd34d;
-  --season-accent: #fffbeb;
-}
-
-.season-fall {
-  --season-primary: #ea580c;
-  --season-secondary: #fb923c;
-  --season-accent: #fff7ed;
-}
-
-.season-winter {
-  --season-primary: #0ea5e9;
-  --season-secondary: #7dd3fc;
-  --season-accent: #f0f9ff;
-}
-
-/* Garden container styles */
-.garden {
-  background: linear-gradient(180deg, var(--season-accent) 0%, var(--season-secondary) 100%);
-}
-
-.garden-night {
-  background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #334155 100%);
-}
-
-/* Plant container */
-.plant-container {
-  transition: transform 0.2s ease-out;
-}
-
-.plant-container:hover {
-  transform: scale(1.05);
-}
-
-.plant-featured {
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
-}
-
-/* Night garden glow effect for plants */
-.garden-night .plant-svg {
-  filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.4));
-}
-
-/* Scrollbar styling for garden rows */
-.scrollbar-thin {
-  scrollbar-width: thin;
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  height: 6px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 3px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-/* Accessibility: Reduce motion for garden animations */
 @media (prefers-reduced-motion: reduce) {
-  .animate-plant-seed,
-  .animate-plant-sprout,
-  .animate-plant-sway,
-  .animate-plant-pulse,
-  .animate-plant-wilt {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .petal,
-  .leaf,
-  .snowflake,
-  .raindrop,
-  .firefly,
-  .particle,
-  .cloud,
-  .star {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
 
-  .plant-container:hover {
-    transform: none;
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .animate-harvest-glow,
-  .animate-harvest-appear,
-  .animate-harvest-float,
-  .animate-sparkle-burst,
-  .animate-points-appear {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Font utilities */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
   }
 }

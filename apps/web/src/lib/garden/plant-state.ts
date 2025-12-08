@@ -58,14 +58,26 @@ const GROWING_THRESHOLD = MS_PER_DAY; // 1-5 days remaining = growing
 const BLOOMING_THRESHOLD = 0; // < 24 hours = blooming (warning)
 
 /**
- * Plant state colors matching SPEC-GARDEN-001
+ * Plant state colors matching Warm Sunset Design System
+ * Colors are warm, organic, and nature-inspired
  */
 export const PLANT_COLORS = {
-  seed: '#a3e635', // lime-400
-  sprout: '#4ade80', // green-400
-  growing: '#22c55e', // green-500
-  blooming: '#fbbf24', // amber-400
-  wilting: '#ef4444', // red-500
+  seed: '#86efac', // nature-300 - fresh, new
+  sprout: '#4ade80', // nature-400 - healthy green
+  growing: '#22c55e', // nature-500 - vibrant growth
+  blooming: '#fb923c', // sunset-400 - warm warning (orange)
+  wilting: '#ef4444', // red-500 - danger
+} as const;
+
+/**
+ * Extended plant colors for visual variety
+ */
+export const PLANT_ACCENT_COLORS = {
+  seed: { primary: '#86efac', secondary: '#d9f99d' }, // soft greens
+  sprout: { primary: '#4ade80', secondary: '#a7f3d0' }, // healthy greens
+  growing: { primary: '#22c55e', secondary: '#86efac' }, // vibrant greens
+  blooming: { primary: '#fb923c', secondary: '#fdba74' }, // warm oranges
+  wilting: { primary: '#ef4444', secondary: '#fca5a5' }, // warning reds
 } as const;
 
 /**

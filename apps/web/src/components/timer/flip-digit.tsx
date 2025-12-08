@@ -127,13 +127,13 @@ export const FlipDigit = memo(function FlipDigit({
 
   const config = sizeConfig[size];
 
-  // Base card styles
+  // Base card styles with warm sunset theme
   const cardBaseStyles = cn(
-    'relative rounded-md shadow-md overflow-hidden',
+    'relative rounded-xl shadow-soft overflow-hidden',
     config.container,
     darkMode
-      ? 'bg-gray-800 text-white'
-      : 'bg-white text-gray-900 border border-gray-200'
+      ? 'bg-gray-800/90 text-white border border-white/10'
+      : 'bg-white/80 backdrop-blur-sm text-gray-900 border border-sunset-200/50'
   );
 
   // Digit text styles
@@ -158,7 +158,7 @@ export const FlipDigit = memo(function FlipDigit({
         <div
           className={cn(
             'absolute inset-x-0 top-0 h-1/2 flex items-end justify-center overflow-hidden',
-            darkMode ? 'bg-gray-700' : 'bg-gray-50'
+            darkMode ? 'bg-gray-700' : 'bg-gradient-to-b from-sunset-50 to-white'
           )}
         >
           <span
@@ -173,7 +173,7 @@ export const FlipDigit = memo(function FlipDigit({
         <div
           className={cn(
             'absolute inset-x-0 bottom-0 h-1/2 flex items-start justify-center overflow-hidden',
-            darkMode ? 'bg-gray-800' : 'bg-white'
+            darkMode ? 'bg-gray-800' : 'bg-white/90'
           )}
         >
           <span
@@ -189,7 +189,7 @@ export const FlipDigit = memo(function FlipDigit({
           className={cn(
             'absolute inset-x-0 top-1/2 -translate-y-1/2 z-10',
             config.divider,
-            darkMode ? 'bg-gray-900' : 'bg-gray-300'
+            darkMode ? 'bg-gray-900' : 'bg-sunset-200/50'
           )}
         />
       </div>
@@ -206,9 +206,9 @@ export const FlipDigit = memo(function FlipDigit({
           {/* Front of flip card (shows previous digit, flips away) */}
           <div
             className={cn(
-              'absolute inset-x-0 top-0 h-1/2 rounded-t-md overflow-hidden',
+              'absolute inset-x-0 top-0 h-1/2 rounded-t-xl overflow-hidden',
               'origin-bottom',
-              darkMode ? 'bg-gray-700' : 'bg-gray-50'
+              darkMode ? 'bg-gray-700' : 'bg-gradient-to-b from-sunset-50 to-white'
             )}
             style={{
               animation: 'flipTop 0.3s ease-in-out forwards',
@@ -229,9 +229,9 @@ export const FlipDigit = memo(function FlipDigit({
           {/* Back of flip card (shows new digit, flips in) */}
           <div
             className={cn(
-              'absolute inset-x-0 bottom-0 h-1/2 rounded-b-md overflow-hidden',
+              'absolute inset-x-0 bottom-0 h-1/2 rounded-b-xl overflow-hidden',
               'origin-top',
-              darkMode ? 'bg-gray-800' : 'bg-white'
+              darkMode ? 'bg-gray-800' : 'bg-white/90'
             )}
             style={{
               animation: 'flipBottom 0.3s ease-in-out forwards',
